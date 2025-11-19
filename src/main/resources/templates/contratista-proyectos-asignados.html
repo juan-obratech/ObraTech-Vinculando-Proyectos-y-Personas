@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Proyectos Asignados</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-background-dark font-display text-white">
+    <div class="ml-64 min-h-screen">
+        <header class="bg-surface-dark border-b border-gray-800 px-8 py-6">
+            <h1 class="text-2xl font-bold text-white">Mis Proyectos Asignados</h1>
+            <p class="text-text-secondary-dark text-sm mt-1">Proyectos donde has sido contratado</p>
+        </header>
+        <main class="p-8">
+            <div th:if="${proyectos.isEmpty()}" class="bg-surface-dark rounded-xl p-12 text-center border border-gray-800">
+                <span class="material-symbols-outlined text-gray-500 text-6xl block mb-4">folder_open</span>
+                <p class="text-text-secondary-dark text-lg mb-4">No tienes proyectos asignados aún</p>
+            </div>
+            <div th:if="${!proyectos.isEmpty()}" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div th:each="proyecto : ${proyectos}" class="project-card rounded-xl p-6 flex flex-col">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold text-white mb-1" th:text="${proyecto.titulo}">Título del Proyecto</h3>
+                            <p class="text-text-secondary-dark text-sm" th:text="${proyecto.tipoProyecto}">Tipo</p>
+                        </div>
+                        <span class="badge-status" th:text="${proyecto.estadoEjecucion}">Estado</span>
+                    </div>
+                    <p class="text-text-secondary-dark text-sm mb-4 line-clamp-2" th:text="${proyecto.descripcion}">Descripción</p>
+                    <div class="flex items-center space-x-2 text-sm text-text-secondary-dark mb-4">
+                        <span class="material-symbols-outlined text-sm">location_on</span>
+                        <span th:text="${proyecto.ubicacion}">Ubicación</span>
+                    </div>
+                    <div class="bg-gray-900 rounded-lg p-3 mb-4">
+                        <p class="text-text-secondary-dark text-xs mb-1">Presupuesto</p>
+                        <p class="text-lg font-bold text-primary">
+                            $<span th:text="${#numbers.formatInteger(proyecto.presupuesto, 0)}">0</span>
+                        </p>
+                    </div>
+                    <div class="text-sm text-text-secondary-dark space-y-1 mb-4 flex-grow">
+                        <div class="flex justify-between">
+                            <span>Inicio:</span>
+                            <span th:text="${proyecto.fechaInicio != null ? proyecto.fechaInicio.format(T(java.time.format.DateTimeFormatter).ofPattern('dd/MM/yyyy')) : '--/--/----'}"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Entrega:</span>
+                            <span th:text="${proyecto.fechaEntrega != null ? proyecto.fechaEntrega.format(T(java.time.format.DateTimeFormatter).ofPattern('dd/MM/yyyy')) : '--/--/----'}"></span>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 pt-4 border-t border-gray-700">
+                        <a th:href="@{/proyectos/{id}(id=${proyecto.id})}"
+                           class="flex-1 bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 rounded-lg text-center transition-colors text-sm flex items-center justify-center space-x-1">
+                            <span class="material-symbols-outlined text-sm">visibility</span>
+                            <span>Ver</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
